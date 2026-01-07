@@ -43,6 +43,7 @@ router.get("/", async (req, res) => {
     res.status(500).json({ error: "Server error" });
   }
 });
+
 router.patch("/:id", async (req, res) => {
   try {
     const { status } = req.body;

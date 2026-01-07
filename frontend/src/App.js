@@ -9,6 +9,10 @@ function App() {
   const [tasks, setTasks] = useState([]);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+const [filter, setFilter] = useState("all");
+useEffect(() => {
+  fetchTasks(filter);
+}, [filter]);
 
   useEffect(() => {
     fetchTasks();
@@ -39,12 +43,19 @@ useEffect(() => {
   };
 }, []);
 
-  const fetchTasks = () => {
-    axios
-      .get("http://localhost:5000/api/tasks")
-      .then((res) => setTasks(res.data))
-      .catch((err) => console.error(err));
-  };
+ const fetchTasks = (status = "all") => {
+  let url = "http://localhost:5000/api/tasks";
+
+  if (status !== "all") {
+    url += `?status=${status}`;
+  }
+
+  axios
+    .get(url)
+    .then((res) => setTasks(res.data))
+    .catch((err) => console.error(err));
+};
+
 
   const addTask = () => {
     if (!title) return;
@@ -96,6 +107,16 @@ const deleteTask = (id) => {
   Add Task
 </button>
 
+<select
+  value={filter}
+  onChange={(e) => setFilter(e.target.value)}
+  style={{ width: "100%", marginBottom: "15px", padding: "8px" }}
+>
+  <option value="all">All Tasks</option>
+  <option value="pending">Pending</option>
+  <option value="in-progress">In Progress</option>
+  <option value="completed">Completed</option>
+</select>
 
       <ul style={{ listStyle: "none", padding: 0 }}>
 
